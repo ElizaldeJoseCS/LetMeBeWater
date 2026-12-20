@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://7i1w5b45nx80"]
+
+[ext_resource type="Script" uid="uid://dilq1r6i3j47g" path="res://mc.gd" id="1_n7kyw"]
+[ext_resource type="Texture2D" uid="uid://5cvm1rxhy2wd" path="res://animations/walk1.png" id="2_exlxr"]
+[ext_resource type="Texture2D" uid="uid://1bncr7klrx07" path="res://animations/walk2.png" id="3_fr2rp"]
+[ext_resource type="Texture2D" uid="uid://dkojx2igvecft" path="res://dodge_the_creeps_2d_assets/dodge_the_creeps_2d_assets/art/playerGrey_up1.png" id="3_wcbxx"]
+[ext_resource type="Texture2D" uid="uid://c1pqaosyii8ko" path="res://animations/walk3.png" id="4_26lcl"]
+[ext_resource type="Texture2D" uid="uid://cwjsrnnjc5fio" path="res://dodge_the_creeps_2d_assets/dodge_the_creeps_2d_assets/art/playerGrey_up2.png" id="4_exlxr"]
+[ext_resource type="Texture2D" uid="uid://bkjmhdg76he37" path="res://animations/walk4.png" id="5_5tkbk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fr2rp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_fr2rp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_exlxr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_26lcl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5tkbk")
+}],
+"loop": 1,
+"name": &"walk_sideways",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_wcbxx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_exlxr")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26lcl"]
+size = Vector2(67, 10)
+
+[node name="MC" type="CharacterBody2D" unique_id=2139468828]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_n7kyw")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1925514963]
+scale = Vector2(0.28, 0.28)
+sprite_frames = SubResource("SpriteFrames_fr2rp")
+animation = &"walk_sideways"
+frame = 2
+frame_progress = 0.048008826
+centered = false
+offset = Vector2(-250, -734.085)
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=232323241]
+shape = SubResource("RectangleShape2D_26lcl")
