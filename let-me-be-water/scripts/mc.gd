@@ -29,9 +29,15 @@ func _physics_process(_delta: float) -> void:
 		animated_sprite.play()
 	else:
 		animated_sprite.stop()
-	if velocity.x != 0:
+	if velocity != Vector2.ZERO:
 		animated_sprite.animation = "walk_sideways"
 		animated_sprite.flip_h = velocity.x < 0
+	elif velocity == Vector2.ZERO and Input.is_action_just_pressed("crouch"):
+		animated_sprite.animation = "crouch"
+	else:
+		animated_sprite.animation = "idle"
+	
+		
 	move_and_slide()
 
 func _setup_depth(_back_y:float, _front_y: float, _back_scale: float, _front_scale: float) -> void:
