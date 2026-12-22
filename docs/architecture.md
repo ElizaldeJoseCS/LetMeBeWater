@@ -8,10 +8,10 @@ An overview of how the game's scenes fit together.
 
 ```
 Main
-├── MC                    (Player)
+├── MC             - (Player)
 └── Room1 (Node2D) - right now this is just the office room
 └── Room2 (Node2D)
-``
+````
 
 ---
 
