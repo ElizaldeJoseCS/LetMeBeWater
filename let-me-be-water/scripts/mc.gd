@@ -25,18 +25,15 @@ func _physics_process(_delta: float) -> void:
 		collider.scale.x = curr_scale / reference_scale
 		curr_speed = speed * (curr_scale / reference_scale)
 	velocity = direction * curr_speed
-	if velocity.length() > 0:	
-		animated_sprite.play()
-	else:
-		animated_sprite.stop()
-	if velocity != Vector2.ZERO:
+	if Input.is_action_pressed("crouch"):
+		animated_sprite.animation = "crouch"
+		animated_sprite.flip_h = velocity.x < 0
+	elif velocity != Vector2.ZERO:
 		animated_sprite.animation = "walk_sideways"
 		animated_sprite.flip_h = velocity.x < 0
-	elif velocity == Vector2.ZERO and Input.is_action_just_pressed("crouch"):
-		animated_sprite.animation = "crouch"
 	else:
 		animated_sprite.animation = "idle"
-	
+	animated_sprite.play()
 		
 	move_and_slide()
 
@@ -48,4 +45,11 @@ func _setup_depth(_back_y:float, _front_y: float, _back_scale: float, _front_sca
 	front_y = _front_y
 	back_scale = _back_scale
 	front_scale = _front_scale
+
+func _setup_flat():
+	back_scale = front_scale
+	animated_sprite.scale.x = reference_scale
+	animated_sprite.scale.y = reference_scale
+	collider.scale.x = 1
+	collider.scale.y = 1
 	

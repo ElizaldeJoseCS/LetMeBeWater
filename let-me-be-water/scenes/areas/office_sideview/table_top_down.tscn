@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://jthccdtuuwjt"]
+
+[ext_resource type="Script" uid="uid://b1v14q6gqymmg" path="res://scripts/closeup_room.gd" id="1_h1xb5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_evmru"]
+size = Vector2(1152, 20)
+
+[node name="TableTopDown" type="Node2D" unique_id=1986191761]
+script = ExtResource("1_h1xb5")
+
+[node name="Void" type="ColorRect" parent="." unique_id=447622891]
+offset_left = 6.1035156e-05
+offset_top = 8.0000305
+offset_right = 40.00006
+offset_bottom = 48.00003
+scale = Vector2(28.768917, 15.97218)
+color = Color(0, 0, 0, 1)
+
+[node name="Room" type="ColorRect" parent="." unique_id=584622754]
+offset_left = 320.0
+offset_top = 8.0
+offset_right = 360.0
+offset_bottom = 48.0
+scale = Vector2(12.866578, 16.140835)
+color = Color(0.21568628, 0.12156863, 0.101960786, 1)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=627550479]
+offset_left = 536.0
+offset_top = 152.0
+offset_right = 576.0
+offset_bottom = 192.0
+scale = Vector2(1.9116539, 1.5407722)
+color = Color(0.4392157, 1, 0.80784315, 1)
+
+[node name="walls_collisions" type="StaticBody2D" parent="." unique_id=1919773040]
+position = Vector2(-136, 296)
+collision_mask = 0
+
+[node name="floor_trace" type="CollisionPolygon2D" parent="walls_collisions" unique_id=445979868]
+position = Vector2(192, -32)
+build_mode = 1
+polygon = PackedVector2Array(776, -248, 776, 384, 264, 384, 264, -248)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=911525488]
+
+[node name="World" type="Node2D" parent="." unique_id=1634847551]
+y_sort_enabled = true
+position = Vector2(576, 456)
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1111197784]
+position = Vector2(576, 560)
+
+[node name="ExitZone" type="Area2D" parent="." unique_id=1538349048]
+position = Vector2(584, 632)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitZone" unique_id=1205420412]
+position = Vector2(-8, 0)
+shape = SubResource("RectangleShape2D_evmru")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1265211920]
+position = Vector2(584, 328)

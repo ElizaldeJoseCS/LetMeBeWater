@@ -2,12 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ja14nxlqb62d" path="res://scripts/main.gd" id="1_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://7i1w5b45nx80" path="res://scenes/mc.tscn" id="2_tefeu"]
-[ext_resource type="Script" uid="uid://bu8dtq5fliepg" path="res://scripts/side_room.gd" id="3_tbgi4"]
-[ext_resource type="Texture2D" uid="uid://dr1w8oravug8h" path="res://office_side_view.png" id="4_tipki"]
-[ext_resource type="Script" uid="uid://c3x2xm4asr2yp" path="res://scripts/trigger_zone.gd" id="5_tbgi4"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_efxa6"]
-size = Vector2(184, 16)
+[ext_resource type="PackedScene" uid="uid://dl7x1dynd2x03" path="res://scenes/areas/office_sideview/office_room.tscn" id="3_sugp2"]
 
 [node name="Main" type="Node" unique_id=487900684]
 script = ExtResource("1_tbgi4")
@@ -15,90 +10,5 @@ script = ExtResource("1_tbgi4")
 [node name="MC" parent="." unique_id=2139468828 instance=ExtResource("2_tefeu")]
 position = Vector2(96, 104)
 
-[node name="OfficeRoom" type="Node2D" parent="." unique_id=177436524 node_paths=PackedStringArray("back_line", "front_line", "world_node", "spawn")]
-script = ExtResource("3_tbgi4")
-back_line = NodePath("Backline")
-front_line = NodePath("Frontline")
-world_node = NodePath("World")
-spawn = NodePath("Spawn")
-
-[node name="OfficeSideView" type="Sprite2D" parent="OfficeRoom" unique_id=389437610]
-position = Vector2(7.999941, 2.6226044e-05)
-scale = Vector2(0.30416664, 0.30370373)
-texture = ExtResource("4_tipki")
-
-[node name="Camera2D" type="Camera2D" parent="OfficeRoom" unique_id=705443664]
-
-[node name="walls_collisions" type="StaticBody2D" parent="OfficeRoom" unique_id=381599995]
-position = Vector2(-720, 24)
-collision_mask = 0
-
-[node name="floor_trace" type="CollisionPolygon2D" parent="OfficeRoom/walls_collisions" unique_id=376085921]
-build_mode = 1
-polygon = PackedVector2Array(1312, 192, 1312, 304, 144, 296, 144, 200, 208, 168, 192, 160, 256, 120, 280, 128, 272, 144, 304, 128, 296, 240, 400, 240, 408, 216, 624, 216, 616, 240, 624, 240, 648, 168, 680, 56, 720, 56, 720, 72, 848, 72, 848, 56, 976, 56, 976, 72, 1040, 112, 1072, 136, 1168, 208, 1184, 208, 1176, 192)
-
-[node name="pillar" type="CollisionPolygon2D" parent="OfficeRoom/walls_collisions" unique_id=2035393509]
-build_mode = 1
-polygon = PackedVector2Array(856, 88, 880, 120, 952, 120, 920, 80)
-
-[node name="Triggers" type="Node2D" parent="OfficeRoom" unique_id=1293990639]
-position = Vector2(0, 2)
-
-[node name="left_most_cubicle" type="Area2D" parent="OfficeRoom/Triggers" unique_id=589204872]
-position = Vector2(-488, 167)
-collision_layer = 4
-collision_mask = 2
-script = ExtResource("5_tbgi4")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="OfficeRoom/Triggers/left_most_cubicle" unique_id=1872296882]
-position = Vector2(8, 0)
-rotation = -0.4712389
-shape = SubResource("RectangleShape2D_efxa6")
-
-[node name="rivers_cubicle" type="Area2D" parent="OfficeRoom/Triggers" unique_id=1793449000]
-position = Vector2(-144, 256)
-rotation = 0.4712389
-collision_layer = 4
-collision_mask = 2
-script = ExtResource("5_tbgi4")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="OfficeRoom/Triggers/rivers_cubicle" unique_id=918711325]
-position = Vector2(-58.939568, 34.107544)
-rotation = -0.4712389
-shape = SubResource("RectangleShape2D_efxa6")
-
-[node name="right_most_cube" type="Area2D" parent="OfficeRoom/Triggers" unique_id=164558174]
-position = Vector2(552, 224)
-rotation = 0.4712389
-collision_layer = 4
-collision_mask = 2
-script = ExtResource("5_tbgi4")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="OfficeRoom/Triggers/right_most_cube" unique_id=683994693]
-position = Vector2(-21.384151, 10.895777)
-rotation = -0.4712389
-shape = SubResource("RectangleShape2D_efxa6")
-
-[node name="table" type="Area2D" parent="OfficeRoom/Triggers" unique_id=1318157166]
-position = Vector2(88.00001, 96.00001)
-rotation = 0.4712389
-collision_layer = 4
-collision_mask = 2
-script = ExtResource("5_tbgi4")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="OfficeRoom/Triggers/table" unique_id=358863937]
-position = Vector2(-39.2043, 19.975586)
-rotation = -0.4712389
-shape = SubResource("RectangleShape2D_efxa6")
-
-[node name="Frontline" type="Marker2D" parent="OfficeRoom" unique_id=1778012415]
-position = Vector2(0, 320)
-
-[node name="Backline" type="Marker2D" parent="OfficeRoom" unique_id=562427961]
-position = Vector2(10, 80)
-
-[node name="World" type="Node2D" parent="OfficeRoom" unique_id=984308164]
-y_sort_enabled = true
-
-[node name="Spawn" type="Marker2D" parent="OfficeRoom" unique_id=1835468702]
-position = Vector2(240, 296)
+[node name="OfficeRoom" parent="." unique_id=1216989347 instance=ExtResource("3_sugp2")]
+position = Vector2(576, 328)

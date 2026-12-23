@@ -43,10 +43,8 @@ Go through the entirety of the docs to understand the project structure and code
 
 1. [`docs/architecture.md`](docs/architecture.md)
 2. [`docs/structure.md`](docs/structure.md)
-3. [`docs/conventions.md`](docs/conventions.md)
-4. [`docs/recipes.md`](docs/recipes.md)
-5. `docs/systems/`: the systems relevant to what you're working on
-
+3. `docs/systems/`: the systems relevant to what you're working on
+more stuff will be added as the project grows
 ---
 
 ## Who to Ask
